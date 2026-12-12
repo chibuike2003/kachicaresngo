@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Programs & Enrollment — Kachi Care Solutions{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold" style="color: var(--primary);">Available Programs</h1>
+      <p class="text-muted">Programs added by Kachi Care Solutions administrators. Enroll online via Paystack.</p>
+    </div>
+
+    <div class="row g-4">
+      {% for prog in programs %}
+      <div class="col-lg-6" id="program-{{ prog.id }}">
+        <div class="kachi-card h-100 p-4 p-md-5 d-flex flex-column">
+          {% if prog.cover_image %}
+          <img src="{{ url_for('static', filename=prog.cover_image) }}" class="w-100 rounded-3 mb-4" style="height:210px; object-fit:cover;" alt="{{ prog.title }}">
+          {% endif %}
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex gap-2">
+              <span class="badge bg-light text-dark border px-3 py-2">{{ prog.duration }}</span>
+              <span class="badge bg-light text-dark border px-3 py-2">{{ prog.mode }}</span>
+            </div>
+            <div class="text-end">
+              <span class="fs-4 fw-bold" style="color: var(--primary);">₦{{ "{:,.2f}".format(prog.price_ngn) }}</span>
+              <small class="d-block text-muted">+ ₦{{ platform_fee_ngn }} platform fee</small>
+            </div>
+          </div>
+
+          <h3 class="fw-bold mb-2">{{ prog.title }}</h3>
+          <p class="fw-semibold small mb-2">{{ prog.short_tagline }}</p>
+          <p class="text-muted small flex-grow-1" style="white-space: pre-line;">{{ prog.description }}</p>
+
+          <hr class="my-3">
+
+          <button type="button"
+                  class="btn btn-primary-custom w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#enrollModal-{{ prog.id }}">
+            Enroll & Pay Online (Total: ₦{{ "{:,.2f}".format(prog.price_ngn + platform_fee_ngn) }})
+          </button>
+        </div>
+      </div>
+
+      <div class="modal fade" id="enrollModal-{{ prog.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+              <h5 class="modal-title fw-bold">Enroll: {{ prog.title }}</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('enroll_program', program_id=prog.id) }}">
+              <div class="modal-body">
+                <div class="p-3 rounded-3 bg-light border mb-3 small">
+                  <div class="d-flex justify-content-between mb-1">
+                    <span>Program Tuition (Settles to Organization):</span>
+                    <strong>₦{{ "{:,.2f}".format(prog.price_ngn) }}</strong>
+                  </div>
+                  <div class="d-flex justify-content-between mb-1 text-muted">
+                    <span>Platform Service Fee:</span>
+                    <span>₦{{ "{:,.2f}".format(platform_fee_ngn) }}</span>
+                  </div>
+                  <hr class="my-2">
+                  <div class="d-flex justify-content-between fs-6 fw-bold">
+                    <span>Total Payable Online:</span>
+                    <span style="color: var(--primary);">₦{{ "{:,.2f}".format(prog.price_ngn + platform_fee_ngn) }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Full Name *</label>
+                  <input type="text" name="full_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Email Address *</label>
+                  <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Phone Number *</label>
+                  <input type="tel" name="phone" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Organization / Institution (Optional)</label>
+                  <input type="text" name="organization_or_school" class="form-control">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Notes (Optional)</label>
+                  <textarea name="notes" rows="2" class="form-control"></textarea>
+                </div>
+              </div>
+              <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary-custom">Proceed to Paystack</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12">
+        <div class="kachi-card p-5 text-center text-muted">
+          No programs have been uploaded yet. Programs added by admins will appear here.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

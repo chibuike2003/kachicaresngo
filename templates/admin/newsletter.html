@@ -1,0 +1,85 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Newsletter Campaign Studio</h2>
+<p class="text-muted mb-4">Send rich beautified newsletter emails featuring links, videos, and images to all {{ subscribers|length }} active subscriber(s).</p>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="kachi-card p-4">
+      <h5 class="fw-bold mb-3">Compose & Broadcast Newsletter</h5>
+      <form method="POST" action="{{ url_for('admin_newsletter') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Subject Line *</label>
+          <input type="text" name="subject" class="form-control" placeholder="e.g., New Training Cohort & Community Highlights!" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Newsletter Main Headline *</label>
+          <input type="text" name="headline" class="form-control" placeholder="e.g., Exciting Opportunities at KachiCare Solutions" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Message Body (Supports Paragraphs & HTML Links) *</label>
+          <textarea name="body_html" rows="6" class="form-control" placeholder="Write your newsletter message here..." required></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Featured Image Upload</label>
+            <input type="file" name="banner_image_file" class="form-control" accept="image/*">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Or Image URL</label>
+            <input type="url" name="banner_image_url" class="form-control" placeholder="https://...">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Video Link (YouTube, Vimeo, or Direct MP4 Link)</label>
+          <input type="url" name="video_link" class="form-control" placeholder="https://youtube.com/watch?v=...">
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-5">
+            <label class="form-label fw-semibold">Call-to-Action Button Text</label>
+            <input type="text" name="cta_text" class="form-control" placeholder="e.g., Enroll Today">
+          </div>
+          <div class="col-md-7">
+            <label class="form-label fw-semibold">Call-to-Action Destination Link</label>
+            <input type="url" name="cta_link" class="form-control" placeholder="https://kachicaresolutions.com/programs">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-brand w-100 py-3">
+          <i class="bi bi-send-fill me-1"></i> Send Broadcast to {{ subscribers|length }} Subscriber(s)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="kachi-card p-4 mb-4">
+      <h5 class="fw-bold mb-3">Active Subscribers ({{ subscribers|length }})</h5>
+      <div style="max-height:220px; overflow-y:auto;">
+        <ul class="list-group list-group-flush small">
+          {% for s in subscribers %}
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span><strong>{{ s.full_name }}</strong> ({{ s.email }})</span>
+            <span class="text-muted">{{ s.subscribed_at.strftime('%Y-%m-%d') }}</span>
+          </li>
+          {% else %}
+          <li class="list-group-item text-muted px-0">No subscribers yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="kachi-card p-4">
+      <h5 class="fw-bold mb-3">Past Campaigns</h5>
+      {% for c in campaigns %}
+      <div class="border-bottom pb-2 mb-2 small">
+        <strong>{{ c.subject }}</strong><br>
+        <span class="text-muted">Sent to {{ c.recipients_count }} recipients on {{ c.sent_at.strftime('%Y-%m-%d %H:%M') }}</span>
+      </div>
+      {% else %}
+      <p class="small text-muted mb-0">No campaigns sent yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Program Enrollments & Paystack Settlements</h2>
+<p class="text-muted mb-4">Track all student registrations and direct bank settlements.</p>
+
+<div class="kachi-card p-4">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Enrollee</th>
+          <th>Program</th>
+          <th>Org Share</th>
+          <th>Dev Fee</th>
+          <th>Total Paid</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in enrollments %}
+        <tr>
+          <td class="font-monospace small">{{ e.reference }}</td>
+          <td><strong>{{ e.full_name }}</strong><br><small class="text-muted">{{ e.email }} • {{ e.phone }}</small></td>
+          <td>{{ e.program.title }}</td>
+          <td class="fw-bold text-success">₦{{ "{:,.2f}".format(e.program_amount_ngn) }}</td>
+          <td class="text-muted">₦{{ "{:,.2f}".format(e.platform_fee_ngn) }}</td>
+          <td class="fw-bold">₦{{ "{:,.2f}".format(e.total_paid_ngn) }}</td>
+          <td><span class="badge {% if e.payment_status == 'paid' %}bg-success{% elif e.payment_status == 'failed' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ e.payment_status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No enrollment transactions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Organization Bank & Paystack Split Settings</h2>
+<p class="text-muted mb-4">Configure KachiCare Solutions' bank account for immediate Paystack subaccount settlement. Every enrollment automatically routes the program worth here and sends ₦{{ platform_fee_ngn }} to the developer key owner.</p>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="kachi-card p-4 p-md-5">
+      <form method="POST" action="{{ url_for('admin_bank_settings') }}">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Organization / Settlement Business Name *</label>
+          <input type="text" name="organization_name" class="form-control" value="{{ org.organization_name if org else 'KachiCare Solutions' }}" required>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Settlement Bank *</label>
+            <select name="bank_code" id="bank_code" class="form-select" required>
+              <option value="">-- Select Nigerian Bank --</option>
+              {% for b in banks %}
+              <option value="{{ b.code }}" {% if org and org.bank_code == b.code %}selected{% endif %}>{{ b.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">10-Digit NUBAN Account Number *</label>
+            <input type="text" name="account_number" id="account_number" maxlength="10" class="form-control" value="{{ org.account_number or '' }}" placeholder="0123456789" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Verified Account Name</label>
+          <input type="text" name="account_name" id="account_name" class="form-control bg-light fw-bold" value="{{ org.account_name or '' }}" placeholder="Auto-resolves via Paystack">
+          <div id="resolve_status" class="small mt-1"></div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3">Public Contact Details</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Support Email</label>
+            <input type="email" name="support_email" class="form-control" value="{{ org.support_email or '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Support Phone</label>
+            <input type="text" name="support_phone" class="form-control" value="{{ org.support_phone or '' }}">
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Office Address</label>
+          <input type="text" name="office_address" class="form-control" value="{{ org.office_address or '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-brand px-4 py-2">Verify & Save Bank Settlement Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="kachi-card p-4">
+      <h5 class="fw-bold mb-3">Active Split Settlement Status</h5>
+      <ul class="list-unstyled small d-flex flex-column gap-3">
+        <li><strong>Bank:</strong> {{ org.bank_name or 'Not configured' }}</li>
+        <li><strong>Account Number:</strong> {{ org.account_number or 'Not configured' }}</li>
+        <li><strong>Account Name:</strong> {{ org.account_name or 'Not configured' }}</li>
+        <li><strong>Paystack Subaccount Code:</strong> <span class="badge bg-dark font-monospace">{{ org.paystack_subaccount_code or 'Not yet synced' }}</span></li>
+        <li class="p-3 rounded-3 bg-light border">
+          <strong>Split Formula:</strong><br>
+          Student pays <code>Program Worth + ₦{{ platform_fee_ngn }}</code>.<br>
+          • <strong>100% of Program Worth</strong> settles into KachiCare Solutions' bank account.<br>
+          • <strong>₦{{ platform_fee_ngn }}</strong> settles to the Developer's live Paystack account.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

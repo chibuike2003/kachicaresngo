@@ -1,0 +1,72 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Events & Multimedia Gallery Manager</h2>
+<p class="text-muted mb-4">Post upcoming or past events with multiple photos and videos (rendered with Carousel + Picture-in-Picture).</p>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="kachi-card p-4">
+      <h5 class="fw-bold mb-3">Publish New Event</h5>
+      <form method="POST" action="{{ url_for('admin_events') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Event Title *</label>
+          <input type="text" name="title" class="form-control" placeholder="e.g., Annual Community Health Outreach 2026" required>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label fw-semibold">Category *</label>
+            <select name="category" class="form-select">
+              <option value="Upcoming Event">Upcoming Event</option>
+              <option value="Past Event">Past Event</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold">Event Date *</label>
+            <input type="text" name="event_date" class="form-control" placeholder="e.g., Dec 20, 2026" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Venue / Location *</label>
+          <input type="text" name="location" class="form-control" placeholder="e.g., Enugu Civic Center / Virtual" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Short Highlight Summary *</label>
+          <input type="text" name="summary" class="form-control" placeholder="One-line highlight of the event" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Full Event Details *</label>
+          <textarea name="full_details" rows="4" class="form-control" placeholder="Complete event agenda, speakers, impact metrics..." required></textarea>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Upload Multiple Photos & Videos</label>
+          <input type="file" name="media_files" class="form-control" multiple accept="image/*,video/*">
+          <small class="text-muted">Select multiple PNG, JPG, WEBP images and MP4/WEBM videos at once.</small>
+        </div>
+        <button type="submit" class="btn btn-brand w-100">Publish Event & Gallery</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="kachi-card p-4">
+      <h5 class="fw-bold mb-3">Published Events ({{ events|length }})</h5>
+      {% for ev in events %}
+      <div class="border rounded-3 p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <span class="badge bg-info text-dark mb-1">{{ ev.category }}</span>
+            <h6 class="fw-bold mb-1">{{ ev.title }}</h6>
+            <small class="text-muted">{{ ev.event_date }} • {{ ev.location }} • {{ ev.media_items|length }} media file(s)</small>
+          </div>
+          <form method="POST" action="{{ url_for('admin_delete_event', event_id=ev.id) }}" onsubmit="return confirm('Delete this event?');">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <p class="text-muted text-center py-4">No events published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

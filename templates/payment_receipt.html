@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Enrollment Confirmed — Kachi Care Solutions{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="kachi-card p-4 p-md-5 text-center">
+          <div class="brand-mark-badge mx-auto mb-3" style="width:60px; height:60px; font-size:1.5rem;">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <span class="badge bg-success px-3 py-2 rounded-pill mb-2">PAYMENT VERIFIED</span>
+          <h2 class="fw-bold mb-2">Enrollment Confirmed!</h2>
+          <p class="text-muted mb-4">
+            Thank you, <strong>{{ enrollment.full_name }}</strong>. Your receipt has been emailed to <strong>{{ enrollment.email }}</strong>.
+          </p>
+
+          <div class="bg-light rounded-4 p-4 text-start border mb-4">
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Reference</span>
+              <strong class="font-monospace">{{ enrollment.reference }}</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Program</span>
+              <strong>{{ enrollment.program.title }}</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Program Tuition</span>
+              <span>₦{{ "{:,.2f}".format(enrollment.program_amount_ngn) }}</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Platform Service Fee</span>
+              <span>₦{{ "{:,.2f}".format(enrollment.platform_fee_ngn) }}</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 fs-5 fw-bold">
+              <span>Total Paid</span>
+              <span style="color: var(--primary);">₦{{ "{:,.2f}".format(enrollment.total_paid_ngn) }}</span>
+            </div>
+          </div>
+
+          <a href="{{ url_for('index') }}" class="btn btn-primary-custom">Return to Homepage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

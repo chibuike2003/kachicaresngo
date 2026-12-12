@@ -1,0 +1,204 @@
+:root {
+  --primary: #3a7ca5;
+  --primary-dark: #2c5f85;
+  --light-bg: #f9fafb;
+  --gray: #6b7280;
+  --dark: #111827;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--dark);
+  background-color: var(--light-bg);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Navbar matching homepage */
+.navbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+}
+
+.navbar-brand img {
+  height: 78px;
+  width: auto;
+}
+
+.uk-member-logo {
+  height: 55px;
+  width: auto;
+  border-radius: 6px;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--dark) !important;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary) !important;
+}
+
+.btn-primary-custom {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.75rem 1.85rem;
+  transition: all 0.25s;
+}
+
+.btn-primary-custom:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-primary-custom {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.7rem 1.8rem;
+  transition: all 0.25s;
+}
+
+.btn-outline-primary-custom:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.kachi-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kachi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.1);
+}
+
+.brand-mark-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* Event Media Carousel & Picture-in-Picture (PiP) */
+.event-media-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.event-carousel-img,
+.event-carousel-video {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.pip-floating-box {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 165px;
+  height: 112px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 15;
+  background: #000;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pip-floating-box:hover {
+  transform: scale(1.05);
+}
+
+.pip-floating-box img,
+.pip-floating-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pip-label {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.pip-action-btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.admin-sidebar {
+  min-height: 100vh;
+  background: var(--dark);
+  color: #e5e7eb;
+}
+
+.admin-sidebar .nav-link {
+  color: #cbd5e1 !important;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  background: var(--primary);
+  color: #ffffff !important;
+}
+
+.footer-dark {
+  background: var(--dark);
+  color: #e5e7eb;
+  padding: 4.5rem 0 2.5rem;
+}
+
+.footer-dark a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-dark a:hover {
+  color: #ffffff;
+}

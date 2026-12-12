@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Kachi Care Solutions{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h1 class="fw-bold mb-3" style="color: var(--primary);">Contact Us</h1>
+        <p class="text-muted mb-4">
+          Reach out to Kachi Care Solutions—our admin team replies directly from our dashboard straight to your email inbox.
+        </p>
+        <div class="kachi-card p-4 d-flex flex-column gap-3">
+          <div class="d-flex gap-3 align-items-center">
+            <div class="brand-mark-badge"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <small class="text-muted d-block">Office Address</small>
+              <strong>{{ org_settings.office_address if org_settings else '44 Ogunlana drive, Surulere, Lagos' }}</strong>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-center">
+            <div class="brand-mark-badge"><i class="bi bi-envelope"></i></div>
+            <div>
+              <small class="text-muted d-block">Email</small>
+              <strong>{{ org_settings.support_email if org_settings else 'kachisolutions@gmail.com' }}</strong>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-center">
+            <div class="brand-mark-badge"><i class="bi bi-telephone"></i></div>
+            <div>
+              <small class="text-muted d-block">Phone & WhatsApp</small>
+              <strong>{{ org_settings.support_phone if org_settings else '07060654202' }} / {{ org_settings.whatsapp_number if org_settings else '09138450747' }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="kachi-card p-4 p-md-5">
+          <h4 class="fw-bold mb-3">Send Us a Direct Message</h4>
+          <form method="POST" action="{{ url_for('contact') }}">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Your Full Name *</label>
+                <input type="text" name="full_name" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Your Email Address *</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone Number</label>
+                <input type="tel" name="phone" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Subject *</label>
+                <input type="text" name="subject" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Message *</label>
+                <textarea name="message" rows="5" class="form-control" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-custom px-5">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

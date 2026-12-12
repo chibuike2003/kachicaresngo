@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About Us — KachiCare Solutions{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="text-uppercase fw-bold small" style="color:var(--brand-primary);">Who We Are</span>
+        <h1 class="fw-bold display-5 mb-3">Dedicated to Excellence in Care & Human Capacity</h1>
+        <p class="text-muted lead">
+          KachiCare Solutions bridges compassionate care service delivery with practical workforce empowerment programs.
+        </p>
+        <p class="text-muted">
+          Through structured training cohorts, community outreach events, and direct stakeholder engagement, we equip individuals and institutions with the skills, empathy, and operational standards required to thrive.
+        </p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="{{ url_for('programs') }}" class="btn btn-brand">Explore Programs</a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline-brand">Contact Us</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="kachi-card p-4 p-md-5">
+          <h4 class="fw-bold mb-4">Our Core Pillars</h4>
+          <div class="d-flex gap-3 mb-4">
+            <div class="brand-mark flex-shrink-0"><i class="bi bi-heart-fill"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Compassionate Service</h6>
+              <p class="small text-muted mb-0">People-first care solutions built on dignity, trust, and measurable outcomes.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="brand-mark flex-shrink-0"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Practical Certification</h6>
+              <p class="small text-muted mb-0">Hands-on programs designed for immediate real-world application.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div class="brand-mark flex-shrink-0"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Community Impact</h6>
+              <p class="small text-muted mb-0">Transparent outreach initiatives documented through our open events gallery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

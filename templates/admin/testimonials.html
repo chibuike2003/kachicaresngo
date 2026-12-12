@@ -1,0 +1,55 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Manage & Approve Testimonials</h2>
+<p class="text-muted mb-4">Only approved testimonials appear publicly on the website. Approving automatically emails the user.</p>
+
+<div class="kachi-card p-4">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Rating</th>
+          <th>Testimonial</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in testimonials %}
+        <tr>
+          <td>
+            <strong>{{ t.full_name }}</strong><br>
+            <small class="text-muted">{{ t.email }}</small><br>
+            <small class="text-info">{{ t.role_or_company or '' }}</small>
+          </td>
+          <td class="text-warning fw-bold">{{ t.rating }} ★</td>
+          <td style="max-width:380px;">{{ t.message }}</td>
+          <td>
+            {% if t.is_approved %}
+              <span class="badge bg-success">Published Live</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">Pending Approval</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex gap-2">
+              {% if not t.is_approved %}
+              <form method="POST" action="{{ url_for('admin_approve_testimonial', t_id=t.id) }}">
+                <button type="submit" class="btn btn-success btn-sm">Approve & Publish</button>
+              </form>
+              {% endif %}
+              <form method="POST" action="{{ url_for('admin_delete_testimonial', t_id=t.id) }}" onsubmit="return confirm('Delete this testimonial?');">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No testimonials submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

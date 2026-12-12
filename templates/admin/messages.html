@@ -1,0 +1,41 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+<h2 class="fw-bold mb-1">Contact Us Inbox & Direct Email Reply</h2>
+<p class="text-muted mb-4">Reply directly to visitor inquiries from here—your reply is delivered straight to the visitor's email inbox using a branded template.</p>
+
+<div class="d-flex flex-column gap-4">
+  {% for m in messages %}
+  <div class="kachi-card p-4">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <div>
+        <span class="badge {% if m.status == 'replied' %}bg-success{% else %}bg-warning text-dark{% endif %} me-2">
+          {{ m.status|upper }}
+        </span>
+        <strong class="fs-5">{{ m.subject }}</strong>
+        <div class="small text-muted mt-1">
+          From: <strong>{{ m.full_name }}</strong> ({{ m.email }}) {% if m.phone %}• {{ m.phone }}{% endif %} • {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 bg-light rounded-3 border my-3" style="white-space:pre-line;">{{ m.message }}</div>
+
+    {% if m.admin_reply %}
+    <div class="p-3 rounded-3 border-start border-4 border-success bg-white mb-3">
+      <small class="fw-bold text-success d-block mb-1">Your Direct Email Reply ({{ m.replied_at.strftime('%Y-%m-%d %H:%M') }}):</small>
+      <div class="small" style="white-space:pre-line;">{{ m.admin_reply }}</div>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin_reply_message', msg_id=m.id) }}">
+      <div class="input-group">
+        <textarea name="reply_text" rows="2" class="form-control" placeholder="Type your direct email response to {{ m.full_name }}..." required></textarea>
+        <button type="submit" class="btn btn-brand px-4">Send Direct Email Reply</button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+  <div class="kachi-card p-5 text-center text-muted">No contact inquiries logged yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

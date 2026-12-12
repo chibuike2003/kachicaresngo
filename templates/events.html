@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Events & Gallery — Kachi Care Solutions{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+      <div>
+        <h1 class="fw-bold mb-1" style="color: var(--primary);">Events & Multimedia Gallery</h1>
+        <p class="text-muted mb-0">Upcoming and past events posted by admins with multi-photo/video carousel & Picture-in-Picture (PiP).</p>
+      </div>
+      <div class="btn-group">
+        <a href="{{ url_for('events_gallery', category='all') }}" class="btn {% if filter_cat == 'all' %}btn-primary{% else %}btn-outline-secondary{% endif %}">All Events</a>
+        <a href="{{ url_for('events_gallery', category='upcoming') }}" class="btn {% if filter_cat == 'upcoming' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Upcoming</a>
+        <a href="{{ url_for('events_gallery', category='past') }}" class="btn {% if filter_cat == 'past' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Past Events</a>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      {% for ev in events %}
+      <div class="col-12">
+        <div class="kachi-card p-4 p-lg-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              {% if ev.media_items %}
+              <div class="event-media-stage shadow-sm">
+                <div id="eventCarousel-{{ ev.id }}" class="carousel slide" data-bs-ride="false">
+                  <div class="carousel-inner">
+                    {% for media in ev.media_items %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                      {% if media.media_type == 'video' %}
+                        <video id="ev-video-{{ media.id }}" class="event-carousel-video" controls preload="metadata">
+                          <source src="{{ url_for('static', filename=media.file_path) }}">
+                        </video>
+                        <button type="button"
+                                class="btn btn-sm btn-dark position-absolute top-0 end-0 m-3 rounded-pill shadow"
+                                data-pip-video-btn="ev-video-{{ media.id }}">
+                          <i class="bi bi-pip me-1"></i> Pop-out Video (PiP)
+                        </button>
+                      {% else %}
+                        <img src="{{ url_for('static', filename=media.file_path) }}" class="event-carousel-img" alt="{{ ev.title }}">
+                      {% endif %}
+                    </div>
+                    {% endfor %}
+                  </div>
+                  {% if ev.media_items|length > 1 %}
+                  <button class="carousel-control-prev" type="button" data-bs-target="#eventCarousel-{{ ev.id }}" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#eventCarousel-{{ ev.id }}" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+                  </button>
+                  {% endif %}
+                </div>
+
+                {% if ev.media_items|length > 1 %}
+                {% set pip_item = ev.media_items[1] %}
+                <div class="pip-floating-box"
+                     data-carousel-target="eventCarousel-{{ ev.id }}"
+                     data-slide-to="1"
+                     title="Click to switch to secondary media">
+                  <span class="pip-label"><i class="bi bi-pip me-1"></i>PiP Preview</span>
+                  {% if pip_item.media_type == 'video' %}
+                    <video muted loop autoplay playsinline>
+                      <source src="{{ url_for('static', filename=pip_item.file_path) }}">
+                    </video>
+                  {% else %}
+                    <img src="{{ url_for('static', filename=pip_item.file_path) }}" alt="PiP Preview">
+                  {% endif %}
+                  <button type="button" class="pip-action-btn">Switch</button>
+                </div>
+                {% endif %}
+              </div>
+              {% else %}
+              <div class="event-media-stage d-flex align-items-center justify-content-center text-white" style="height:300px;">
+                <div class="text-center">
+                  <i class="bi bi-calendar-event fs-1"></i>
+                  <p class="mb-0 mt-2">{{ ev.title }}</p>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="badge {% if ev.category == 'Upcoming Event' %}bg-warning text-dark{% else %}bg-primary{% endif %} px-3 py-2 rounded-pill">
+                  {{ ev.category }}
+                </span>
+                <span class="text-muted small fw-semibold"><i class="bi bi-calendar3 me-1"></i>{{ ev.event_date }}</span>
+                <span class="text-muted small fw-semibold"><i class="bi bi-geo-alt me-1"></i>{{ ev.location }}</span>
+              </div>
+              <h2 class="fw-bold mb-3">{{ ev.title }}</h2>
+              <p class="lead fw-medium">{{ ev.summary }}</p>
+              <div class="text-muted" style="white-space: pre-line;">{{ ev.full_details }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12">
+        <div class="kachi-card p-5 text-center text-muted">No events published in this category yet.</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

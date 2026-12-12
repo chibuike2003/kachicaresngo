@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kachi Care Solutions – Compassionate Home Care & Training</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary:     #3a7ca5;
+      --primary-dark:#2c5f85;
+      --light-bg:   #f9fafb;
+      --gray:       #6b7280;
+      --dark:       #111827;
+      --border:     #e5e7eb;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--dark);
+      background-color: var(--light-bg);
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 0;
+    }
+
+    .navbar-brand img {
+      height: 78px;
+      width: auto;
+    }
+
+    .uk-member-logo {
+      height: 55px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .nav-link {
+      font-weight: 500;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+                  url("{{ url_for('static', filename='backgroundimage.jpeg') }}") center/cover no-repeat;
+      color: white;
+      padding: 11rem 0 8rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      line-height: 1.15;
+    }
+
+    .hero p.lead {
+      font-size: 1.4rem;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.95;
+    }
+
+    .btn-custom {
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.25s;
+    }
+
+    .btn-primary-custom {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-primary-custom {
+      border-color: white;
+      color: white;
+    }
+
+    .btn-outline-primary-custom:hover {
+      background: white;
+      color: var(--primary-dark);
+    }
+
+    section {
+      padding: 7rem 0;
+    }
+
+    h2.section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2.section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .service-card, .team-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: white;
+    }
+
+    .service-card:hover, .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .service-img, .team-img {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .team-img {
+      height: 280px;
+    }
+
+    .courses-table-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .courses-table thead {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .courses-table th {
+      font-weight: 600;
+      padding: 1rem 1.25rem;
+      border: none;
+    }
+
+    .courses-table td {
+      padding: 0.85rem 1.25rem;
+      vertical-align: middle;
+    }
+
+    .courses-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .footer {
+      background: var(--dark);
+      color: #e5e7eb;
+      padding: 5rem 0 3rem;
+    }
+
+    .footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero { padding: 8rem 0 6rem; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero p.lead { font-size: 1.2rem; }
+      h2.section-title { font-size: 2.2rem; }
+      .uk-member-logo { height: 45px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='logo1.jpeg') }}" alt="Kachi Care Solutions Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#training">Training</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('programs') }}">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('events_gallery') }}">Events Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('testimonials') }}">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#team">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('contact') }}">Contact Us</a></li>
+
+                    <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                        <a href="{{ url_for('programs') }}" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+                            Enroll Now
+                        </a>
+                    </li>
+
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">Admin</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                      <img src="{{ url_for('static', filename='IMG-20260807-WA0016(1).jpg') }}" alt="AoHT Member - Association of Healthcare Trainers" class="uk-member-logo" title="Member of Association of Healthcare Trainers UK">
+                    </li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container" style="margin-top: 105px; margin-bottom: -85px; position: relative; z-index: 1020;">
+      {% for category, msg in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<section class="hero">
+  <div class="container">
+    <h1>Kachi Care Solutions</h1>
+    <p class="lead">
+      Professional home healthcare services and healthcare assistant training — delivering compassionate care and preparing individuals for meaningful careers in healthcare.
+    </p>
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 gap-sm-4">
+      <a href="https://wa.me/2349138450747" class="btn btn-primary-custom btn-custom btn-lg">Book a Caregiver</a>
+      <a href="{{ url_for('programs') }}" class="btn btn-outline-primary-custom btn-custom btn-lg">Enroll in Training</a>
+      <a href="{{ url_for('contact') }}" class="btn btn-outline-primary-custom btn-custom btn-lg">Book A Consultation</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="bg-white py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">About Kachi Care Solutions</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p class="lead text-center mb-4">
+          Kachi Care Solutions is a healthcare support organization dedicated to improving lives through professional caregiving services, healthcare assistant training, and community health initiatives.
+        </p>
+        <p class="text-center fs-5 mb-5">
+          We provide compassionate home care services for individuals and families while also training aspiring healthcare assistants with the knowledge and practical skills needed to succeed in healthcare environments.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Our Services</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='personalcare.jpeg') }}" class="service-img" alt="Personal Care Assistance">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Personal Care Assistance</h5>
+            <p class="text-muted small">Support with daily hygiene and personal care such as bathing, grooming, dressing, and toileting while preserving dignity and comfort.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='mobilitysupport.jpeg') }}" class="service-img" alt="Mobility Support">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Mobility Support</h5>
+            <p class="text-muted small">Assistance with walking, transferring, and repositioning to help prevent falls and improve comfort.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='medicationreminder.jpeg') }}" class="service-img" alt="Medication Reminder">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Medication Reminder</h5>
+            <p class="text-muted small">Caregivers assist clients in remembering their medication schedules as prescribed by healthcare professionals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='posthospital.jpeg') }}" class="service-img" alt="Post Hospital Recovery Care">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Post Hospital Recovery Care</h5>
+            <p class="text-muted small">Support for patients recovering from surgery, illness, or hospital discharge to ensure comfort and safety at home.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='elderlycare.jpeg') }}" class="service-img" alt="Elderly Care and Companionship">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Elderly Care and Companionship</h5>
+            <p class="text-muted small">Compassionate support and companionship for elderly individuals, helping them maintain emotional wellbeing and independence.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='basichealth.jpeg') }}" class="service-img" alt="Basic Health Monitoring">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Basic Health Monitoring</h5>
+            <p class="text-muted small">Routine observation of vital signs and overall health status, with communication to families when necessary.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='nannyandchildhood.jpeg') }}" class="service-img" alt="Nanny Services for Working Families">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Nanny Services for Working Families</h5>
+            <p class="text-muted small">Reliable childcare support for working class families who need trusted caregivers to assist with their children.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='specialneedswithdisability.jpeg') }}" class="service-img" alt="Special Needs Care">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Special Needs Care With disability</h5>
+            <p class="text-muted small">Professional support for individuals living with developmental or physical disabilities.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='specialneeds.jpeg') }}" class="service-img" alt="Care for Special Needs Children">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Care for Special Needs Children</h5>
+            <p class="text-muted small">Compassionate and attentive care designed to support children with special care requirements.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <img src="{{ url_for('static', filename='palliativesupport.jpeg') }}" class="service-img" alt="Palliative Care Support">
+          <div class="card-body p-4 text-center">
+            <h5 class="card-title fw-semibold">Palliative Care Support</h5>
+            <p class="text-muted small">Comfort focused care for individuals with serious or life limiting illnesses, ensuring dignity, compassion, and emotional support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Admin-Uploaded Programs Only (No Dummy Programs) -->
+{% if programs %}
+<section id="admin-programs" class="bg-white py-5 border-top border-bottom">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5">
+      <h2 class="section-title mb-3 mb-md-0">Programs & Training Cohorts</h2>
+      <a href="{{ url_for('programs') }}" class="btn btn-primary rounded-pill px-4 fw-bold">View All & Enroll</a>
+    </div>
+
+    <div class="row g-4">
+      {% for prog in programs %}
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100 p-4 d-flex flex-column">
+          {% if prog.cover_image %}
+          <img src="{{ url_for('static', filename=prog.cover_image) }}" class="rounded-3 mb-3 w-100" style="height:190px; object-fit:cover;" alt="{{ prog.title }}">
+          {% endif %}
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">{{ prog.duration }}</span>
+            <span class="fw-bold fs-5" style="color:var(--primary);">₦{{ "{:,.2f}".format(prog.price_ngn) }}</span>
+          </div>
+          <h5 class="fw-bold mb-2">{{ prog.title }}</h5>
+          <p class="text-muted small flex-grow-1">{{ prog.short_tagline }}</p>
+          <div class="small text-muted mb-3">{{ prog.mode }} • + ₦{{ platform_fee_ngn }} platform fee</div>
+          <a href="{{ url_for('programs') }}#program-{{ prog.id }}" class="btn btn-primary rounded-pill w-100 fw-semibold">Enroll Now</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="training" class="bg-white">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Healthcare Assistant and Caregiver Training Program</h2>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p class="lead text-center mb-4">
+          Start Your Career in Healthcare
+        </p>
+        <p class="text-center mb-5">
+          The Kachi Care Solutions Healthcare Assistant and Caregiver Training Program prepares individuals to become competent healthcare support professionals.
+        </p>
+
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="p-4 border rounded-4 bg-light">
+              <h5>Program Duration</h5>
+              <p class="fs-4 fw-bold">3 Months</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 border rounded-4 bg-light">
+              <h5>Total Training Hours</h5>
+              <p class="fs-4 fw-bold">150 Hours</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 border rounded-4 bg-light">
+              <h5>Format</h5>
+              <p class="fs-5">Classroom • Practical • Hands-on • Mentorship</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-center mb-4">What You Will Learn</h4>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">Basic nursing care & vital signs monitoring</li>
+                <li class="list-group-item">Patient hygiene, mobility & infection control</li>
+                <li class="list-group-item">Communication, ethics & patient dignity</li>
+                <li class="list-group-item">Safeguarding vulnerable adults & children</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">Elderly care, dementia & palliative principles</li>
+                <li class="list-group-item">CPR, Basic Life Support & First Aid</li>
+                <li class="list-group-item">Nutrition support & safe feeding techniques</li>
+                <li class="list-group-item">Emotional support & patient comfort</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <h4 class="text-center mb-4 fw-bold">Courses Offered</h4>
+            <div class="courses-table-container">
+              <div class="table-responsive">
+                <table class="table courses-table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col" style="width: 25%;">Course Code</th>
+                      <th scope="col">Course Title</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="fw-bold text-primary">HCA 101</td><td>Introduction to Health Care Assistants & the Healthcare System</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 102</td><td>Ethics, Professional Conduct & Confidentiality</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 103</td><td>Safeguarding</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 104</td><td>Infection Prevention, Control & Personal Protective Equipment (PPE)</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 105</td><td>Waste Disposal & Fire Safety</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 106</td><td>Assisted Daily Living (ADL)</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 107</td><td>Personal Hygiene & Bed Bath</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 108</td><td>Bed Making</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 109</td><td>Mobility, Transfer & Positioning</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 110</td><td>Nutrition, Feeding & Elimination</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 111</td><td>Vital Signs Monitoring</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 112</td><td>Documentation & Reporting</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 113</td><td>First Aid</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 114</td><td>Cardiopulmonary Resuscitation (CPR)</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 115</td><td>Basic Life Support (BLS)</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 116</td><td>Emergency Response & Simulation</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 117</td><td>Geriatric Care & Child Care</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 118</td><td>Dementia Care</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 119</td><td>Mental Health & Communication Skills</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 120</td><td>Stroke (CVA) & Palliative Care</td></tr>
+                    <tr><td class="fw-bold text-primary">HCA 121</td><td>Basic Pharmacology & Medication Safety</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <h4 class="text-center mb-4 fw-bold">Training & Practical Sessions</h4>
+            <div class="row g-4 justify-content-center">
+              <div class="col-md-6">
+                <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+                  <video controls>
+                    <source src="{{ url_for('static', filename='VID-20260719-WA0001(2).mp4') }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p class="text-center mt-2 small text-muted fw-semibold">Classroom Lecture & Theory Session</p>
+              </div>
+              <div class="col-md-6">
+                <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+                  <video controls>
+                    <source src="{{ url_for('static', filename='VID-20260719-WA0002(2).mp4') }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p class="text-center mt-2 small text-muted fw-semibold">Hands-on Patient Transfer Practical</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-5">
+            <h5>Certification & Career Support</h5>
+            <p class="mt-3">
+              Kachi Care Solutions Certificate • Recommendation Letter • Transcript<br>
+              Interview coaching • Career mentorship • Job search assistance
+            </p>
+            <div class="alert alert-info d-inline-block px-4 py-3 rounded-4 mb-4">
+              <strong>Training Venue:</strong> Toptee Medical Center, Surulere Lagos
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+              <a href="{{ url_for('programs') }}" class="btn btn-primary-custom btn-custom">Enroll Now</a>
+              <a href="{{ url_for('contact') }}" class="btn btn-outline-primary btn-custom" style="border-radius: 50px; font-weight: 600;">Book a Consultation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Why Choose Kachi Care Solutions</h2>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 border rounded-4 bg-light text-center">
+          <h5>Professional Training</h5>
+          <p class="text-muted">Comprehensive curriculum with life-saving skills (CPR/First Aid)</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 border rounded-4 bg-light text-center">
+          <h5>Hands-on Practical Training</h5>
+          <p class="text-muted">Real-world exposure under experienced mentors</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 border rounded-4 bg-light text-center">
+          <h5>Career Support</h5>
+          <p class="text-muted">Recommendation letters, interview prep & job guidance</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 border rounded-4 bg-light text-center">
+          <h5>Compassionate Caregivers</h5>
+          <p class="text-muted">Trained with focus on dignity, safety & empathy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Community Outreach & Social Responsibility</h2>
+
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <h4>Medical Outreach for the Elderly</h4>
+        <p>We organize free health screening programs across Nigeria including:</p>
+        <ul>
+          <li>Free blood pressure checks</li>
+          <li>Free HIV, hepatitis, blood glucose & syphilis screening</li>
+          <li>Free consultation + refreshments</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h4>Support for Children Living with Disabilities</h4>
+        <p>We visit special schools and centers to:</p>
+        <ul>
+          <li>Provide encouragement and care items</li>
+          <li>Promote inclusion and compassion</li>
+          <li>Engage through supportive activities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+      <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+        <video controls poster="{{ url_for('static', filename='logo.jpeg') }}">
+          <source src="{{ url_for('static', filename='video1.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  {% if events %}
+  <div class="container mt-5 pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold mb-0">Latest Admin-Published Events</h4>
+      <a href="{{ url_for('events_gallery') }}" class="btn btn-primary btn-sm rounded-pill px-4">Open Full Gallery</a>
+    </div>
+    <div class="row g-4">
+      {% for ev in events %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+          <span class="badge bg-primary align-self-start mb-2">{{ ev.category }}</span>
+          <h5 class="fw-bold">{{ ev.title }}</h5>
+          <p class="small text-muted mb-2">{{ ev.event_date }} • {{ ev.location }}</p>
+          <p class="small text-secondary flex-grow-1">{{ ev.summary }}</p>
+          <a href="{{ url_for('events_gallery') }}" class="btn btn-outline-primary btn-sm rounded-pill">View Media & Details</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section id="testimonials-preview" class="bg-white py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+      <h2 class="section-title mb-3 mb-md-0">Testimonials</h2>
+      <a href="{{ url_for('testimonials') }}" class="btn btn-primary rounded-pill px-4">View All & Submit Review</a>
+    </div>
+    <div class="row g-4">
+      {% for t in testimonials %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-light">
+          <div class="text-warning mb-2 fw-bold">{{ '★' * t.rating }}</div>
+          <p class="fst-italic">"{{ t.message }}"</p>
+          <div class="fw-bold mt-auto">{{ t.full_name }}</div>
+          <small class="text-muted">{{ t.role_or_company or 'Verified Client' }}</small>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center text-muted py-3">
+        No approved testimonials yet. <a href="{{ url_for('testimonials') }}">Share your experience</a>.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="team" class="bg-light py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Our Team</h2>
+    <div class="row g-4 justify-content-center">
+      <style>
+        .team-card-premium {
+          border-radius: 16px;
+          overflow: hidden;
+          transition: all 0.3s ease-in-out;
+          background: #ffffff;
+          border: 1px solid #f0f0f0;
+        }
+
+        .team-card-premium:hover {
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+          border-color: #0d6efd;
+        }
+
+        .img-container {
+          width: 100%;
+          height: 320px;
+          overflow: hidden;
+          position: relative;
+          background-color: #f8f9fa;
+        }
+
+        .img-container img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .team-card-premium:hover .img-container img {
+          transform: scale(1.03);
+        }
+
+        .content-overlay {
+          padding: 1.5rem;
+        }
+
+        .role-badge {
+          display: inline-block;
+          background-color: #e7f1ff;
+          color: #0d6efd;
+          font-size: 0.75rem;
+          font-weight: 700;
+          padding: 4px 12px;
+          border-radius: 50px;
+          margin-bottom: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+      </style>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="team-card-premium h-100 shadow-sm">
+          <div class="img-container">
+            <img src="{{ url_for('static', filename='onyekachi.jpeg') }}" alt="Onyekachi Emeribe" loading="lazy">
+          </div>
+
+          <div class="content-overlay">
+            <div class="text-center mb-3">
+              <span class="role-badge">Founder & Director</span>
+              <h4 class="fw-bold text-dark mb-1">Onyekachi Emeribe</h4>
+              <h2 class="text-muted small fw-medium" style="color: blue;">RN, BNSc, Healthcare Leader, Clinical Trainer.</h2>
+            </div>
+
+            <p class="text-secondary small text-center px-2 mb-3">
+              <em>Seasoned Nurse with over 15 years of experience in clinical practice and healthcare leadership.</em>
+            </p>
+
+            <div class="collapse" id="fullBio">
+              <div class="pt-3 border-top mt-3">
+                <p class="small text-muted mb-2">
+                  She trained at the College of Nursing, Ihiala, Anambra State, earned a Bachelor of Nursing Science from Ahmadu Bello University, and completed Hospital Management studies at the Federal College of Education, Akoka, Lagos State.
+                </p>
+                <p class="small text-muted mb-2">
+                  She has held key leadership roles including Head Nurse, Matron, Project Supervisor, and Chief Nursing Officer at X-serve Children’s Hospital. She also completed professional training in Global Mental Health at the University of Washington, D.C., USA.
+                </p>
+                <p class="small text-muted mb-0">
+                  Dedicated to improving healthcare delivery through compassionate home care services and the development of competent healthcare assistants.
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <button class="btn btn-primary btn-sm px-4 rounded-pill fw-bold"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#fullBio"
+                      aria-expanded="false"
+                      style="font-size: 0.7rem;">
+                VIEW FULL PROFILE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card h-100 shadow-sm bg-white p-3 border-0">
+          <img src="{{ url_for('static', filename='osondu.jpeg') }}" class="team-img rounded mb-3 w-100" alt="Dr. Osondu Christabel Ngozi">
+          <div class="card-body text-center">
+            <h5 class="fw-bold mb-1">Dr. Osondu Christabel Ngozi</h5>
+            <p class="text-primary small fw-bold mb-2">Medical Advisor & Clinical Educator</p>
+            <p class="text-muted small">A Russia-trained medical doctor with extensive clinical experience and leadership expertise.</p>
+
+            <div class="collapse" id="bioOsondu">
+              <p class="text-muted small">
+                Dr. Osondu has served as Chief Medical Officer and is a licensed medical doctor with the UK medical regulatory body. At Kachi Care Solutions, she provides clinical guidance and supports outreach programs.
+              </p>
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#bioOsondu" aria-expanded="false">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card h-100 shadow-sm bg-white p-3 border-0">
+          <img src="{{ url_for('static', filename='precios.jpeg') }}" class="team-img rounded mb-3 w-100" alt="Precious Igwe">
+          <div class="card-body text-center">
+            <h5 class="fw-bold mb-1">Scientist Precious Igwe</h5>
+            <p class="text-primary small fw-bold mb-2">Laboratory Scientist & Training Facilitator</p>
+            <p class="text-muted small">Qualified Medical Laboratory Scientist and a graduate of Imo State University (IMSU).</p>
+
+            <div class="collapse" id="bioPrecious">
+              <p class="text-muted small">
+                With years of experience at organizations like LUTH and X-serve, she supports Kachi Care Solutions students in clinical laboratory science and practical training.
+              </p>
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#bioPrecious" aria-expanded="false">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card h-100 shadow-sm bg-white p-3 border-0">
+          <img src="{{ url_for('static', filename='lola.jpeg') }}" class="team-img rounded mb-3 w-100" alt="Lola Arifalo">
+          <div class="card-body text-center">
+            <h5 class="fw-bold mb-1">Nurse Lola Arifalo</h5>
+            <p class="text-primary small fw-bold mb-2">Lead Nursing Trainer</p>
+            <p class="text-muted small">Registered Nurse and Midwife (BNSC) with a focus on core nursing and caregiving excellence.</p>
+
+            <div class="collapse" id="bioLola">
+              <p class="text-muted small">
+                She brings strong practical knowledge from various healthcare settings, guiding students through clinical practices and compassionate care standards.
+              </p>
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#bioLola" aria-expanded="false">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card h-100 shadow-sm bg-white p-3 border-0">
+          <img src="{{ url_for('static', filename='logo1.jpeg') }}" class="team-img rounded mb-3 w-100" alt="Faith Agboma">
+          <div class="card-body text-center">
+            <h5 class="fw-bold mb-1">Faith Agboma</h5>
+            <p class="text-primary small fw-bold mb-2">HR & Administrative Manager</p>
+            <p class="text-muted small">Trained healthcare administrator and graduate of the Institute of Professional Certifications.</p>
+
+            <div class="collapse" id="bioFaith">
+              <p class="text-muted small">
+                Faith manages daily administrative operations, leads organizational communications, and oversees human resources for the team.
+              </p>
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#bioFaith" aria-expanded="false">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="newsletter" class="bg-white py-5">
+  <div class="container">
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border bg-light">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h3 class="fw-bold mb-2">Subscribe to Our Newsletter</h3>
+          <p class="text-muted mb-0">
+            Receive updates on upcoming events, community health outreaches, and care & training news directly in your email inbox.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <form action="{{ url_for('newsletter_subscribe') }}" method="POST" class="row g-2">
+            <div class="col-md-5">
+              <input type="text" name="full_name" class="form-control" placeholder="Your Full Name" required>
+            </div>
+            <div class="col-md-7">
+              <div class="input-group">
+                <input type="email" name="email" class="form-control" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-primary fw-semibold px-4">Subscribe</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-dark text-white py-5">
+  <div class="container text-center py-4">
+    <h2 class="mb-4">Contact Us</h2>
+    <p class="lead mb-4">
+      We’re here to help. Reach out today for caregiving services or training enrollment.
+    </p>
+
+    <div class="row justify-content-center g-4 mb-5">
+      <div class="col-auto">
+        <p class="mb-1"><strong>WhatsApp:</strong><br>
+          <a href="https://wa.me/2349138450747" class="text-white">09138450747</a>
+        </p>
+         <p class="mb-1"><strong>Phone:</strong><br>
+          <a href="tel:07060654202" class="text-white">07060654202</a>
+        </p>
+      </div>
+      <div class="col-auto">
+        <p class="mb-1"><strong>Email:</strong><br>
+          <a href="mailto:kachicaresolutions@gmail.com" class="text-white">kachicaresolutions@gmail.com</a>
+        </p>
+      </div>
+      <div class="col-auto">
+        <p class="mb-1"><strong>Office:</strong><br>
+          44 Ogunlana drive, Surulere, Lagos
+        </p>
+      </div>
+      <div class="col-auto">
+        <p class="mb-1"><strong>RC NUMBER:</strong><br>
+          8765200
+        </p>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <a href="{{ url_for('contact') }}" class="btn btn-primary rounded-pill px-4 me-2">Send Direct Message</a>
+    </div>
+
+    <small class="opacity-75">© {{ current_year }} Kachi Care Solutions. All rights reserved.</small>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
